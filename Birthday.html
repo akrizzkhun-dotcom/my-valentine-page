@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine's Surprise</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding-top: 50px; background-color: #fdf0f5; }
+        img { width: 300px; border-radius: 20px; }
+        h1 { color: #d63384; min-height: 50px; }
+        .button-container { margin-top: 20px; }
+        button { padding: 10px 25px; font-size: 18px; cursor: pointer; border: none; border-radius: 10px; margin: 5px; }
+        #btn-yes { background-color: #28a745; color: white; }
+        #btn-no { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" loop>
+        <source src="onlyyou.mp3" type="audio/mpeg">
+    </audio>
+
+    <img src="download.jpg" alt="Cute Image">
+    <h1 id="question">ပြန်ချစ်ပါတော့ဗျာ နော်</h1>
+
+    <div class="button-container">
+        <button id="btn-yes" onclick="answerYes()">အင်း</button>
+        <button id="btn-no" onclick="answerNo()">မချစ်ဘူး</button>
+    </div>
+
+    <script>
+        const questionText = document.getElementById('question');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const song = document.getElementById('mySong');
+        
+        // "မချစ်ဘူး" ကိုနှိပ်တိုင်း ပြောင်းသွားမယ့် စာသားများ
+        const messages = [
+            "တကယ်လားဗျာ", 
+            "သေချာလို့လား", 
+            "နောက်တစ်ခါ ထပ်မေးမယ်နော်", 
+            "တကယ်မချစ်ဘူးလားဗျာ", 
+            "စိတ်မကောင်းလိုက်တာ"
+        ];
+        
+        // "မချစ်ဘူး" ခလုတ်ထဲမှာ ပြောင်းသွားမယ့် စာသားများ
+        const btnNoTexts = [
+            "မချစ်ပါဘူး", 
+            "တကယ်မချစ်ဘူး", 
+            "လုံးဝမချစ်ဘူး", 
+            "မချစ်ဘူးဆို", 
+            "လုံးဝဘဲ"
+        ];
+        
+        let index = 0;
+
+        function answerYes() {
+            questionText.innerText = "ချစ်တယ်ဗျာ! ❤️";
+            btnYes.style.display = 'none';
+            btnNo.style.display = 'none';
+            song.play();
+        }
+
+        function answerNo() {
+            if (index < messages.length) {
+                // အဓိကစာသားပြောင်း
+                questionText.innerText = messages[index];
+                // ခလုတ်ထဲက စာသားပြောင်း
+                btnNo.innerText = btnNoTexts[index];
+                
+                // "အင်း" ခလုတ်ကို ကြီးလာအောင် လုပ်တာ
+                let currentSize = parseInt(window.getComputedStyle(btnYes).fontSize);
+                btnYes.style.fontSize = (currentSize + 5) + "px";
+                btnYes.style.padding = (10 + index * 2) + "px";
+                
+                index++;
+            } else {
+                questionText.innerText = "မချစ်လည်း နေပါတော့ဗျာ...(နောက်ဆိုချစ်လာမှာပါ)";
+                btnNo.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
